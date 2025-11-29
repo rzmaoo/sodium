@@ -3,11 +3,14 @@
 #import <sodium:include/fog.glsl>
 #import <sodium:include/chunk_vertex.glsl>
 #import <sodium:include/chunk_matrices.glsl>
+#import <sodium:include/chunk_material.glsl>
 
 out vec4 v_Color;
 out vec2 v_TexCoord;
 
-flat out uint v_Material;
+#ifdef USE_FRAGMENT_DISCARD
+out float v_MaterialAlphaCutoff;
+#endif
 
 #ifdef USE_FOG
 out vec2 v_FragDistance;
@@ -44,6 +47,7 @@ void main() {
     // Add the light color to the vertex color, and pass the texture coordinates to the fragment shader
     v_Color = _vert_color * texture(u_LightTex, _vert_tex_light_coord);
     v_TexCoord = (_vert_tex_diffuse_coord_bias * u_TexCoordShrink) + _vert_tex_diffuse_coord; // FMA for precision
-
-    v_Material = _material_params;
+#ifdef USE_FRAGMENT_DISCARD
+    v_MaterialAlphaCutoff = _material_alpha_cutoff(_material_params);
+#endif
 }

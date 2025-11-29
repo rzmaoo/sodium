@@ -1,17 +1,16 @@
  import org.gradle.api.Project
 
 object BuildConfig {
-    val MINECRAFT_VERSION: String = "1.21.10"
-    val NEOFORGE_VERSION: String = "21.10.38-beta"
-    val FABRIC_LOADER_VERSION: String = "0.17.2"
-    val FABRIC_API_VERSION: String = "0.135.0+1.21.10"
-    val SUPPORT_FRAPI : Boolean = true
+    val MINECRAFT_VERSION: String = "25w42a"
+    val NEOFORGE_VERSION: String = "21.9.14-beta"
+    val FABRIC_LOADER_VERSION: String = "0.17.3"
+    val FABRIC_API_VERSION: String = "0.136.0+1.21.11"
 
     // This value can be set to null to disable Parchment.
     val PARCHMENT_VERSION: String? = null
 
     // https://semver.org/
-    var MOD_VERSION: String = "0.7.3"
+    var MOD_VERSION: String = "0.7.2"
 
     fun createVersionString(project: Project): String {
         val builder = StringBuilder()
@@ -23,7 +22,7 @@ object BuildConfig {
             builder.append(MOD_VERSION)
         } else {
             builder.append(MOD_VERSION.substringBefore('-'))
-            builder.append("-SNAPSHOT")
+            builder.append("-snapshot")
         }
 
         builder.append("+mc").append(MINECRAFT_VERSION)
